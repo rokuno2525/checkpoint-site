@@ -1,36 +1,957 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkpoint</title>
-  <style>
-    body{
-      font-family:sans-serif;
-      background:#0f172a;
-      color:white;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      height:100vh;
-      margin:0;
-    }
-    .box{
-      text-align:center;
-    }
-    h1{
-      font-size:48px;
-      margin-bottom:16px;
-    }
-    p{
-      color:#94a3b8;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Point Quantum Spark UTM｜中小企業向け次世代ファイアウォール｜株式会社ニコニコテクノサービス</title>
+<meta name="description" content="世界トップレベルの防御率を誇るCheck Point Quantum Spark UTMを、月額12,000円から導入可能。エントリー・スタンダード・プレミアムの3プランで、御社の規模に最適なセキュリティを実現します。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cp-magenta:#E6007E;
+  --cp-magenta-dark:#B30062;
+  --cp-magenta-light:#FFE5F2;
+  --niko-blue:#1A8FBF;
+  --niko-blue-dark:#0E6E96;
+  --ink:#0F0F12;
+  --ink-2:#3A3A42;
+  --mute:#6B6B73;
+  --line:#E5E5EA;
+  --bg:#FAFAFA;
+  --paper:#FFFFFF;
+  --gold:#C8A14B;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Zen Kaku Gothic New',-apple-system,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+  font-weight:400;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-feature-settings:"palt";
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Noto Serif JP',serif;font-weight:700;letter-spacing:.02em;line-height:1.4;margin:0}
+.num,.spec-num{font-family:'JetBrains Mono',monospace;font-feature-settings:"tnum"}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ── Header ───────────────── */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.hd-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brand-mark{
+  width:36px;height:36px;border-radius:8px;
+  background:linear-gradient(135deg,var(--niko-blue),var(--niko-blue-dark));
+  display:grid;place-items:center;color:#fff;font-family:'Noto Serif JP';font-size:18px;
+}
+.brand-name{font-size:14px;line-height:1.2}
+.brand-name small{display:block;color:var(--mute);font-size:11px;font-weight:400}
+nav.gnav{display:flex;gap:28px;font-size:14px;font-weight:500}
+nav.gnav a{color:var(--ink-2);transition:color .2s}
+nav.gnav a:hover{color:var(--cp-magenta)}
+.hd-cta{
+  padding:10px 20px;background:var(--ink);color:#fff;border-radius:999px;font-size:13px;font-weight:700;
+  transition:background .2s;
+}
+.hd-cta:hover{background:var(--cp-magenta)}
+@media(max-width:880px){nav.gnav,.hd-cta{display:none}}
+
+/* ── Hero ──────────────────── */
+.hero{
+  position:relative;padding:80px 0 100px;overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 20%, #FFE5F2 0%, transparent 45%),
+    radial-gradient(circle at 10% 80%, #E5F2F9 0%, transparent 40%),
+    var(--paper);
+}
+.hero::before{
+  content:"";position:absolute;top:0;right:-100px;width:600px;height:600px;
+  background:radial-gradient(circle,var(--cp-magenta-light) 0%,transparent 70%);
+  opacity:.6;pointer-events:none;
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 14px;border:1px solid var(--cp-magenta);color:var(--cp-magenta);
+  border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;
+}
+.hero-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cp-magenta);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{
+  font-size:clamp(32px,4.8vw,56px);margin:24px 0 20px;
+  font-weight:900;letter-spacing:-.01em;
+}
+.hero h1 .accent{color:var(--cp-magenta);position:relative;display:inline-block}
+.hero h1 .accent::after{
+  content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;
+  background:linear-gradient(90deg,var(--cp-magenta),transparent);
+}
+.hero p.lead{font-size:17px;color:var(--ink-2);margin:0 0 32px;max-width:520px;line-height:1.9}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;border-radius:999px;font-weight:700;font-size:14px;
+  transition:all .25s;cursor:pointer;border:none;
+}
+.btn-primary{background:var(--cp-magenta);color:#fff;box-shadow:0 8px 24px -8px rgba(230,0,126,.5)}
+.btn-primary:hover{background:var(--cp-magenta-dark);transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(230,0,126,.6)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+
+/* Hero visual: stacked plan preview */
+.hero-visual{position:relative;height:480px}
+.plan-stack{position:absolute;width:280px;border-radius:16px;padding:24px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 60px -20px rgba(0,0,0,.15)}
+.plan-stack .badge{font-size:10px;letter-spacing:.15em;color:var(--mute);font-weight:700}
+.plan-stack .tier{font-family:'Noto Serif JP';font-weight:900;font-size:28px;margin:8px 0 4px}
+.plan-stack .model{font-family:'JetBrains Mono';font-size:13px;color:var(--mute);margin-bottom:16px}
+.plan-stack .price{font-family:'JetBrains Mono';font-weight:700;font-size:22px;color:var(--cp-magenta)}
+.plan-stack .price small{font-size:11px;color:var(--mute);font-weight:400;font-family:'Zen Kaku Gothic New'}
+.plan-stack.s1{top:0;left:20px;transform:rotate(-3deg);z-index:1}
+.plan-stack.s2{top:60px;right:40px;transform:rotate(2deg);z-index:2;border-color:var(--cp-magenta);box-shadow:0 24px 70px -20px rgba(230,0,126,.3)}
+.plan-stack.s3{top:240px;left:60px;transform:rotate(-1deg);z-index:3}
+.plan-stack.s2 .badge{color:var(--cp-magenta)}
+@media(max-width:880px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+}
+
+/* ── Section base ───────────── */
+section{padding:100px 0}
+.eyebrow{
+  display:inline-block;font-size:11px;letter-spacing:.18em;font-weight:700;
+  color:var(--cp-magenta);margin-bottom:14px;
+}
+.section-title{font-size:clamp(28px,3.6vw,44px);font-weight:900;line-height:1.35;margin-bottom:18px;letter-spacing:-.005em}
+.section-lead{font-size:16px;color:var(--ink-2);max-width:680px;line-height:1.9}
+.section-head{margin-bottom:60px;max-width:760px}
+
+/* ── Threats Section ────────── */
+.threats{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.threats::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 80% 30%, rgba(230,0,126,.18), transparent 50%),
+    radial-gradient(circle at 15% 70%, rgba(26,143,191,.12), transparent 50%);
+  pointer-events:none;
+}
+.threats .container{position:relative}
+.threats .section-title{color:#fff}
+.threats .eyebrow{color:#FF4DA0}
+.threats .section-lead{color:#C8C8D0}
+.threat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.threat-card{
+  padding:32px 28px;border:1px solid rgba(255,255,255,.12);border-radius:12px;
+  background:rgba(255,255,255,.04);backdrop-filter:blur(8px);
+}
+.threat-card .icon{
+  width:48px;height:48px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(230,0,126,.15);color:#FF4DA0;font-size:24px;margin-bottom:20px;
+}
+.threat-card h3{color:#fff;font-size:19px;margin-bottom:12px;font-weight:700}
+.threat-card p{font-size:14px;color:#A8A8B5;line-height:1.85;margin:0}
+@media(max-width:760px){.threat-grid{grid-template-columns:1fr}}
+
+/* ── Strength Section ───────── */
+.strength{background:var(--bg)}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:50px}
+.stat{background:#fff;padding:36px 28px;text-align:left}
+.stat .label{font-size:11px;letter-spacing:.1em;color:var(--mute);font-weight:700;margin-bottom:14px}
+.stat .value{font-family:'JetBrains Mono';font-size:42px;font-weight:700;color:var(--cp-magenta);line-height:1;letter-spacing:-.02em}
+.stat .value small{font-size:20px;color:var(--ink-2)}
+.stat .note{font-size:13px;color:var(--ink-2);margin-top:14px;line-height:1.7}
+@media(max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:60px}
+.feature{display:flex;gap:18px;align-items:flex-start;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.feature .fnum{
+  flex-shrink:0;width:42px;height:42px;border-radius:10px;
+  background:var(--cp-magenta-light);color:var(--cp-magenta);
+  display:grid;place-items:center;font-family:'Noto Serif JP';font-weight:900;
+}
+.feature h4{font-size:17px;margin-bottom:6px;font-family:'Zen Kaku Gothic New';font-weight:700}
+.feature p{font-size:14px;color:var(--ink-2);margin:0;line-height:1.85}
+@media(max-width:760px){.feature-grid{grid-template-columns:1fr}}
+
+/* ── Plans Section ──────────── */
+.plans{background:#fff}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.plan-card{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:36px 32px;transition:transform .3s,box-shadow .3s;
+}
+.plan-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px -20px rgba(0,0,0,.15)}
+.plan-card.featured{border-color:var(--cp-magenta);border-width:2px;background:linear-gradient(180deg,#FFFAFC 0%,#fff 30%)}
+.plan-card.featured::before{
+  content:"おすすめ";position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--cp-magenta);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;
+  padding:6px 16px;border-radius:999px;
+}
+.plan-label{font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--mute)}
+.plan-name{font-family:'Noto Serif JP';font-size:34px;font-weight:900;margin:6px 0 4px;letter-spacing:.02em}
+.plan-name.gold{color:var(--gold)}
+.plan-name.silver{color:var(--cp-magenta)}
+.plan-name.bronze{color:var(--niko-blue)}
+.plan-model{font-family:'JetBrains Mono';font-size:13px;color:var(--mute);margin-bottom:8px}
+.plan-target{font-size:13px;color:var(--ink-2);padding:8px 12px;background:var(--bg);border-radius:8px;margin-bottom:24px;font-weight:500}
+.plan-price{padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
+.plan-price .pp-label{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.1em;margin-bottom:6px}
+.plan-price .pp-main{font-family:'JetBrains Mono';font-size:36px;font-weight:700;color:var(--ink);line-height:1}
+.plan-price .pp-main span{font-size:14px;color:var(--mute);font-weight:500;margin-left:6px}
+.plan-price .pp-sub{font-size:12px;color:var(--mute);margin-top:8px}
+.plan-features{list-style:none;padding:0;margin:0 0 28px;font-size:14px}
+.plan-features li{padding:8px 0;display:flex;gap:10px;align-items:flex-start;color:var(--ink-2);line-height:1.65}
+.plan-features li::before{
+  content:"";flex-shrink:0;width:18px;height:18px;border-radius:50%;
+  background:var(--cp-magenta-light);color:var(--cp-magenta);
+  display:grid;place-items:center;font-size:11px;font-weight:700;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23E6007E' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='3 7 6 10 11 4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;
+  margin-top:3px;
+}
+.plan-cta{display:block;text-align:center;padding:14px;background:var(--ink);color:#fff;border-radius:999px;font-weight:700;font-size:14px;transition:all .25s}
+.plan-card.featured .plan-cta{background:var(--cp-magenta)}
+.plan-cta:hover{background:var(--cp-magenta-dark);transform:translateY(-2px)}
+@media(max-width:880px){.plan-grid{grid-template-columns:1fr}}
+
+/* ── Spec Table ─────────────── */
+.spec{background:var(--bg)}
+.spec-table{
+  width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;
+  margin-top:50px;box-shadow:0 2px 10px rgba(0,0,0,.04);
+}
+.spec-table th,.spec-table td{padding:18px 22px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+.spec-table thead th{background:var(--ink);color:#fff;font-weight:700;font-size:13px;letter-spacing:.05em}
+.spec-table thead th:not(:first-child){text-align:center}
+.spec-table tbody th{font-weight:500;color:var(--ink-2);background:var(--bg);width:36%}
+.spec-table tbody td{text-align:center;font-family:'JetBrains Mono';font-weight:500;color:var(--ink)}
+.spec-table tbody td.highlight{color:var(--cp-magenta);font-weight:700}
+.spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:none}
+.spec-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.spec-note{font-size:12px;color:var(--mute);margin-top:14px;line-height:1.8}
+
+/* ── Maintenance Section ────── */
+.maint{background:#fff}
+.maint-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.maint-card{padding:36px 28px;border-right:1px solid var(--line);background:#fff;position:relative}
+.maint-card:last-child{border-right:none}
+.maint-card.premium{background:linear-gradient(180deg,#FFFAFC 0%,#fff 100%)}
+.maint-card h3{font-size:20px;margin-bottom:6px;font-family:'Zen Kaku Gothic New';font-weight:700}
+.maint-tag{font-size:11px;letter-spacing:.15em;font-weight:700;color:var(--mute);margin-bottom:14px;display:block}
+.maint-price{font-family:'JetBrains Mono';font-size:28px;font-weight:700;color:var(--cp-magenta);margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.maint-price small{font-size:13px;color:var(--mute);font-weight:500;margin-left:4px}
+.maint-list{list-style:none;padding:0;margin:0;font-size:14px}
+.maint-list li{padding:10px 0;display:flex;gap:10px;color:var(--ink-2);line-height:1.7;border-bottom:1px dashed var(--line)}
+.maint-list li:last-child{border-bottom:none}
+.maint-list li strong{flex-shrink:0;color:var(--ink);font-weight:700;min-width:84px;font-size:13px}
+@media(max-width:880px){.maint-grid{grid-template-columns:1fr}.maint-card{border-right:none;border-bottom:1px solid var(--line)}.maint-card:last-child{border-bottom:none}}
+
+/* ── License Section ────────── */
+.license{background:var(--bg)}
+.license-note{
+  margin-top:40px;padding:24px 28px;background:#fff;border-left:4px solid var(--cp-magenta);
+  border-radius:8px;font-size:14px;color:var(--ink-2);line-height:1.9;
+}
+.license-note strong{color:var(--cp-magenta);font-weight:700}
+.lic-table{margin-top:40px;width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.lic-table th,.lic-table td{padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px}
+.lic-table thead th{background:var(--ink);color:#fff;text-align:center;font-weight:700}
+.lic-table thead th:first-child{text-align:left}
+.lic-table tbody th{text-align:left;font-weight:500;color:var(--ink-2);background:var(--bg)}
+.lic-table tbody td{text-align:center}
+.lic-table .check{color:var(--cp-magenta);font-weight:700;font-size:18px}
+.lic-table .dash{color:#D0D0D5}
+.lic-table tbody tr:last-child th,.lic-table tbody tr:last-child td{border-bottom:none}
+
+/* ── Flow Section ───────────── */
+.flow{background:var(--ink);color:#fff}
+.flow .section-title,.flow .eyebrow{color:#fff}
+.flow .eyebrow{color:#FF4DA0}
+.flow .section-lead{color:#A8A8B5}
+.flow-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:50px;position:relative}
+.flow-step{padding:30px 20px;border-right:1px solid rgba(255,255,255,.12);position:relative}
+.flow-step:last-child{border-right:none}
+.flow-num{font-family:'JetBrains Mono';font-size:11px;color:#FF4DA0;font-weight:700;letter-spacing:.1em;margin-bottom:14px;display:block}
+.flow-step h4{font-size:17px;margin-bottom:10px;color:#fff;font-family:'Zen Kaku Gothic New';font-weight:700}
+.flow-step p{font-size:13px;color:#A8A8B5;line-height:1.8;margin:0}
+@media(max-width:880px){.flow-steps{grid-template-columns:1fr}.flow-step{border-right:none;border-bottom:1px solid rgba(255,255,255,.12)}.flow-step:last-child{border-bottom:none}}
+
+/* ── About Us Section ───────── */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;margin-top:30px}
+.about-points{display:grid;gap:20px}
+.about-point{display:flex;gap:18px;padding:20px;border:1px solid var(--line);border-radius:12px}
+.about-point .ap-icon{
+  flex-shrink:0;width:44px;height:44px;border-radius:10px;
+  background:linear-gradient(135deg,var(--niko-blue),var(--niko-blue-dark));
+  color:#fff;display:grid;place-items:center;font-family:'Noto Serif JP';font-weight:900;
+}
+.about-point h4{font-size:16px;margin-bottom:6px;font-family:'Zen Kaku Gothic New';font-weight:700}
+.about-point p{font-size:13px;color:var(--ink-2);margin:0;line-height:1.8}
+.about-visual{
+  aspect-ratio:1/1.1;border-radius:18px;
+  background:
+    radial-gradient(circle at 30% 30%, var(--cp-magenta-light), transparent 60%),
+    linear-gradient(135deg,#F5F5F5,#fff);
+  position:relative;overflow:hidden;display:grid;place-items:center;
+}
+.about-visual .big-num{
+  font-family:'Noto Serif JP';font-weight:900;font-size:clamp(80px,12vw,160px);
+  color:var(--cp-magenta);line-height:.9;letter-spacing:-.04em;
+}
+.about-visual .big-num small{font-size:.35em;color:var(--ink);display:block;margin-top:8px;letter-spacing:.02em}
+.about-visual .ribbon{position:absolute;top:30px;left:30px;font-size:11px;letter-spacing:.15em;font-weight:700;color:var(--mute)}
+@media(max-width:880px){.about-grid{grid-template-columns:1fr}}
+
+/* ── FAQ ────────────────────── */
+.faq{background:var(--bg)}
+.faq-list{margin-top:40px;display:grid;gap:14px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px;cursor:pointer;transition:border-color .2s}
+.faq-item:hover{border-color:var(--cp-magenta)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:20px;font-weight:700;font-size:16px}
+.faq-q::before{
+  content:"Q";flex-shrink:0;width:32px;height:32px;border-radius:50%;
+  background:var(--cp-magenta);color:#fff;display:grid;place-items:center;
+  font-family:'Noto Serif JP';font-weight:900;
+}
+.faq-q-text{flex:1}
+.faq-toggle{flex-shrink:0;width:24px;height:24px;position:relative;transition:transform .3s}
+.faq-toggle::before,.faq-toggle::after{content:"";position:absolute;background:var(--ink);left:50%;top:50%}
+.faq-toggle::before{width:12px;height:2px;transform:translate(-50%,-50%)}
+.faq-toggle::after{width:2px;height:12px;transform:translate(-50%,-50%);transition:transform .3s}
+.faq-item.open .faq-toggle::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-a{display:none;padding:18px 0 0 44px;font-size:14px;color:var(--ink-2);line-height:1.9}
+.faq-item.open .faq-a{display:block}
+
+/* ── CTA Section ────────────── */
+.cta-end{
+  background:
+    radial-gradient(circle at 80% 30%, rgba(230,0,126,.4), transparent 50%),
+    radial-gradient(circle at 15% 80%, rgba(26,143,191,.25), transparent 55%),
+    var(--ink);
+  color:#fff;text-align:center;
+}
+.cta-end h2{font-size:clamp(28px,4vw,48px);font-weight:900;color:#fff;margin-bottom:18px;letter-spacing:-.005em}
+.cta-end p{color:#C8C8D0;font-size:17px;margin-bottom:36px;line-height:1.9}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta-buttons .btn-primary{background:#fff;color:var(--cp-magenta)}
+.cta-buttons .btn-primary:hover{background:var(--cp-magenta);color:#fff}
+.cta-buttons .btn-ghost{color:#fff;border-color:#fff}
+.cta-buttons .btn-ghost:hover{background:#fff;color:var(--ink)}
+.cta-meta{margin-top:32px;font-size:13px;color:#A8A8B5}
+.cta-meta strong{color:#fff;font-family:'JetBrains Mono';font-size:18px;margin-right:8px}
+
+/* ── Footer ─────────────────── */
+footer.site{background:#0A0A0C;color:#A8A8B5;padding:60px 0 30px;font-size:13px}
+.ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.ft-brand{font-size:15px;font-weight:700;color:#fff;margin-bottom:14px;font-family:'Zen Kaku Gothic New'}
+.ft-grid p{line-height:1.85;margin:0 0 6px}
+.ft-grid h5{font-size:11px;color:#fff;letter-spacing:.15em;margin-bottom:14px;font-weight:700;font-family:'Zen Kaku Gothic New'}
+.ft-grid a{display:block;padding:4px 0;color:#A8A8B5;transition:color .2s}
+.ft-grid a:hover{color:#fff}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12px;color:#6B6B73}
+@media(max-width:760px){.ft-grid{grid-template-columns:1fr}}
+
+/* ── Animations ─────────────── */
+@media (prefers-reduced-motion: no-preference){
+  .fade-in{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+}
+</style>
 </head>
 <body>
-  <div class="box">
-    <h1>CHECKPOINT</h1>
-    <p>pc2525.com AI Proposal Platform</p>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="container hd-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark">N</div>
+      <div class="brand-name">
+        株式会社ニコニコテクノサービス
+        <small>AI / IT インフラ構築</small>
+      </div>
+    </a>
+    <nav class="gnav">
+      <a href="#why">なぜUTM</a>
+      <a href="#strength">製品の強み</a>
+      <a href="#plans">プラン</a>
+      <a href="#maint">保守</a>
+      <a href="#flow">導入の流れ</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#cta" class="hd-cta">無料相談へ →</a>
   </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="hero-eyebrow">Check Point Quantum Spark UTM</span>
+      <h1>"守る"を、<br><span class="accent">次世代へ。</span></h1>
+      <p class="lead">
+        世界トップレベルの防御率を誇る Check Point Quantum Spark UTM を、<br>
+        月額 <strong class="num">12,000円</strong>（税抜）から導入可能。<br>
+        御社の規模と用途に最適化した松竹梅 3 プランをご用意しました。
+      </p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn btn-primary">無料相談を申し込む →</a>
+        <a href="#plans" class="btn btn-ghost">プランを比較する</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="plan-stack s1">
+        <div class="badge">梅 ENTRY</div>
+        <div class="tier">エントリー</div>
+        <div class="model">2530 NGTP / ~15台</div>
+        <div class="price"><span class="num">¥12,000</span> <small>/月（5年リース）</small></div>
+      </div>
+      <div class="plan-stack s2">
+        <div class="badge">竹 STANDARD</div>
+        <div class="tier">スタンダード</div>
+        <div class="model">2560 NGTP / ~50台</div>
+        <div class="price"><span class="num">¥24,000</span> <small>/月（5年リース）</small></div>
+      </div>
+      <div class="plan-stack s3">
+        <div class="badge">松 PREMIUM</div>
+        <div class="tier">プレミアム</div>
+        <div class="model">2580 NGTP / ~200台</div>
+        <div class="price"><span class="num">¥36,000</span> <small>/月（5年リース）</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY UTM ============ -->
+<section class="threats" id="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">WHY UTM NOW</span>
+      <h2 class="section-title">中小企業を狙うサイバー攻撃は、<br>もはや他人事ではありません。</h2>
+      <p class="section-lead">
+        IPA「情報セキュリティ10大脅威 2025」では、ランサムウェア、フィッシング、サプライチェーン攻撃などが依然として上位に。
+        従来型のアンチウイルスソフトだけでは、ネットワーク経由の脅威を入口で食い止めることはできません。
+      </p>
+    </div>
+    <div class="threat-grid">
+      <div class="threat-card">
+        <div class="icon">⚠</div>
+        <h3>ランサムウェア被害の高止まり</h3>
+        <p>業務停止、復旧費用、身代金要求。中小企業でも数百万〜数千万円の被害事例が報告されています。バックアップだけでは不十分です。</p>
+      </div>
+      <div class="threat-card">
+        <div class="icon">🎣</div>
+        <h3>巧妙化するフィッシング</h3>
+        <p>取引先を装ったメール、本物そっくりの偽サイト。社員教育だけでは限界があります。入口で遮断する仕組みが必須です。</p>
+      </div>
+      <div class="threat-card">
+        <div class="icon">🔗</div>
+        <h3>サプライチェーン攻撃</h3>
+        <p>取引先経由で侵入される時代。大手企業は中小企業の取引先にもセキュリティ対策の証明を求めるようになりました。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRENGTH ============ -->
+<section class="strength" id="strength">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">CHECK POINT'S STRENGTH</span>
+      <h2 class="section-title">なぜ、世界中の企業が<br>Check Point を選び続けるのか。</h2>
+      <p class="section-lead">
+        1993 年創業の老舗セキュリティベンダー。Miercom 社による 2025 年ベンチマークでは、業界最高水準の防御率を 3 年連続で達成しています。
+      </p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="label">ZERO-DAY MALWARE</div>
+        <div class="value">99.9<small>%</small></div>
+        <div class="note">ゼロデイ＋ワンデイ<br>マルウェア防御率<br><small style="color:var(--mute)">(2社目: 90.9%)</small></div>
+      </div>
+      <div class="stat">
+        <div class="label">IPS PROTECTION</div>
+        <div class="value">98<small>%</small></div>
+        <div class="note">業界トップレベルの<br>IPS 防御率<br><small style="color:var(--mute)">(2社目: 94.6%)</small></div>
+      </div>
+      <div class="stat">
+        <div class="label">VULNERABILITY</div>
+        <div class="value">1<small>件</small></div>
+        <div class="note">脆弱性発見件数<br><small style="color:var(--mute)">(他社 47〜149件)</small></div>
+      </div>
+      <div class="stat">
+        <div class="label">NEWSWEEK 2023</div>
+        <div class="value">2<small>位</small></div>
+        <div class="note">世界で最も<br>信頼できる<br>ソフトウェア企業</div>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="fnum">01</div>
+        <div>
+          <h4>1 台で多層防御</h4>
+          <p>ファイアウォール / IPS / アンチウイルス / アンチスパム / URL フィルタ / アプリケーション制御 / アンチボット / サンドボックス（オプション）を統合。1 台で出入口を多層的に防御します。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="fnum">02</div>
+        <div>
+          <h4>AI / 機械学習による脅威検知</h4>
+          <p>ThreatCloud AI が 55 以上の AI エンジンで毎月 40 億件超の攻撃を分析。ゼロデイ攻撃も瞬時にブロックします。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="fnum">03</div>
+        <div>
+          <h4>リモートアクセス VPN 標準搭載</h4>
+          <p>テレワーク端末も社内と同じセキュリティ検査下に。二要素認証にも対応し、外出先・在宅勤務も安全に。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="fnum">04</div>
+        <div>
+          <h4>MAP-E など IPv6 IPoE に対応</h4>
+          <p>OCN バーチャルコネクト、v6 プラス、transix など主要 VNE に対応。UTM 1 台で IPv6 高速通信とセキュリティ検査が両立します。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="fnum">05</div>
+        <div>
+          <h4>ゼロフィッシング機能（R82）</h4>
+          <p>巧妙な偽装 URL もリアルタイムに判定。ブラウザ上で AI がページをスキャンし、フィッシングサイトへのアクセスを未然に遮断します。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="fnum">06</div>
+        <div>
+          <h4>日本語レポート標準提供</h4>
+          <p>検知した脅威・帯域消費・感染端末などを月次でわかりやすく可視化。経営層への報告にもそのままお使いいただけます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="plans" id="plans">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">3 PLANS</span>
+      <h2 class="section-title">御社の規模に合わせて、<br>松・竹・梅の 3 プラン。</h2>
+      <p class="section-lead">
+        5 年リースの月額固定でご利用いただけます。本体・初期構築費用込みのシンプルな料金体系です。
+        ライセンスは全プラン NGTP（既知の脅威防御）バンドル付き。
+      </p>
+    </div>
+
+    <div class="plan-grid">
+      <!-- 梅 ENTRY -->
+      <div class="plan-card">
+        <div class="plan-label">梅 / ENTRY</div>
+        <div class="plan-name bronze">エントリー</div>
+        <div class="plan-model">Quantum Spark 2530 NGTP</div>
+        <div class="plan-target">推奨：端末 ~15 台規模 / 1Gbps インターネット回線</div>
+        <div class="plan-price">
+          <div class="pp-label">月額（5 年リース・税抜）</div>
+          <div class="pp-main"><span class="num">¥12,000</span><span>/月</span></div>
+          <div class="pp-sub">本体・設置・初期設定 込み</div>
+        </div>
+        <ul class="plan-features">
+          <li>NGFW スループット 1.2 Gbps</li>
+          <li>脅威対策スループット 750 Mbps</li>
+          <li>WAN 1GbE × 1 / LAN 1GbE × 6</li>
+          <li>Wi-Fi 7（2×2）対応モデル選択可</li>
+          <li>リモートアクセス VPN（100 ユーザー）</li>
+          <li>NGTP ライセンス（IPS・AV・URLF 等）</li>
+        </ul>
+        <a href="#cta" class="plan-cta">このプランで相談する</a>
+      </div>
+
+      <!-- 竹 STANDARD -->
+      <div class="plan-card featured">
+        <div class="plan-label">竹 / STANDARD</div>
+        <div class="plan-name silver">スタンダード</div>
+        <div class="plan-model">Quantum Spark 2560 NGTP</div>
+        <div class="plan-target">推奨：端末 ~50 台規模 / 社内 LAN 10GbE 化に対応</div>
+        <div class="plan-price">
+          <div class="pp-label">月額（5 年リース・税抜）</div>
+          <div class="pp-main"><span class="num">¥24,000</span><span>/月</span></div>
+          <div class="pp-sub">本体・設置・初期設定 込み</div>
+        </div>
+        <ul class="plan-features">
+          <li>NGFW スループット 3.75 Gbps</li>
+          <li>脅威対策スループット 1.85 Gbps</li>
+          <li>WAN 1GbE × 1 / <strong>LAN 10GbE SFP+ × 2 標準</strong></li>
+          <li>Wi-Fi 7（4×4）対応モデル選択可</li>
+          <li>リモートアクセス VPN（200 ユーザー）</li>
+          <li>NGTP ライセンス＋電源冗長オプション可</li>
+        </ul>
+        <a href="#cta" class="plan-cta">このプランで相談する</a>
+      </div>
+
+      <!-- 松 PREMIUM -->
+      <div class="plan-card">
+        <div class="plan-label">松 / PREMIUM</div>
+        <div class="plan-name gold">プレミアム</div>
+        <div class="plan-model">Quantum Spark 2580 NGTP</div>
+        <div class="plan-target">推奨：端末 ~200 台規模 / 10Gbps インターネット回線</div>
+        <div class="plan-price">
+          <div class="pp-label">月額（5 年リース・税抜）</div>
+          <div class="pp-main"><span class="num">¥36,000</span><span>/月</span></div>
+          <div class="pp-sub">本体・設置・初期設定 込み</div>
+        </div>
+        <ul class="plan-features">
+          <li>NGFW スループット 9 Gbps</li>
+          <li>脅威対策スループット 3.2 Gbps</li>
+          <li><strong>WAN 10GbE 標準搭載</strong> / LAN 2.5GbE × 2</li>
+          <li>1U ラックマウント・電源冗長対応</li>
+          <li>リモートアクセス VPN（1,000 ユーザー）</li>
+          <li>NGTP ライセンス・高負荷環境最適</li>
+        </ul>
+        <a href="#cta" class="plan-cta">このプランで相談する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPEC TABLE ============ -->
+<section class="spec">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">SPECIFICATIONS</span>
+      <h2 class="section-title">3 プラン スペック比較</h2>
+      <p class="section-lead">いずれもメーカー公称値です。実環境ではトラフィック特性により変動します。</p>
+    </div>
+    <div class="spec-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>梅<br>2530 NGTP</th>
+            <th>竹<br>2560 NGTP</th>
+            <th>松<br>2580 NGTP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>推奨端末台数</th><td>~15 台</td><td>~50 台</td><td>~200 台</td></tr>
+          <tr><th>脅威対策スループット</th><td>750 Mbps</td><td>1,850 Mbps</td><td class="highlight">3,200 Mbps</td></tr>
+          <tr><th>NGFW スループット</th><td>1.2 Gbps</td><td>3.75 Gbps</td><td class="highlight">9 Gbps</td></tr>
+          <tr><th>ファイアウォール（UDP）</th><td>3 Gbps</td><td>11.6 Gbps</td><td class="highlight">20 Gbps</td></tr>
+          <tr><th>VPN スループット</th><td>1.4 Gbps</td><td>4 Gbps</td><td>4.5 Gbps</td></tr>
+          <tr><th>同時接続数</th><td>1,000,000</td><td>2,000,000</td><td class="highlight">4,200,000</td></tr>
+          <tr><th>1 秒あたり接続数</th><td>16,000</td><td>53,000</td><td>72,000</td></tr>
+          <tr><th>WAN ポート</th><td>1GbE × 1</td><td>1GbE × 1</td><td class="highlight">10GbE × 1</td></tr>
+          <tr><th>LAN ポート</th><td>1GbE × 6</td><td class="highlight">10GbE SFP+ × 2<br>+ 1GbE × 8</td><td>1GbE × 8<br>+ 2.5GbE × 2</td></tr>
+          <tr><th>Wi-Fi 7</th><td>2×2 対応モデル有</td><td>4×4 対応モデル有</td><td>— (ラック型)</td></tr>
+          <tr><th>リモート VPN ユーザー</th><td>100</td><td>200</td><td class="highlight">1,000</td></tr>
+          <tr><th>電源冗長</th><td>—</td><td>オプション</td><td class="highlight">オプション</td></tr>
+          <tr><th>筐体</th><td>デスクトップ</td><td>デスクトップ</td><td>1U ラック</td></tr>
+          <tr><th>月額（5 年リース税抜）</th><td><strong>¥12,000</strong></td><td><strong>¥24,000</strong></td><td><strong>¥36,000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="spec-note">
+      ※ 出典：Check Point Quantum Spark 2500 シリーズ データシート（2025 年 12 月版）。<br>
+      ※ 端末台数は当社の推奨値です。実際の利用状況によって異なります。事前にお打ち合わせをお願いいたします。<br>
+      ※ 月額には本体・初期構築・現地設置・標準ライセンス（NGTP）が含まれます。保守料金は別途。
+    </p>
+  </div>
+</section>
+
+<!-- ============ MAINTENANCE ============ -->
+<section class="maint" id="maint">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">MAINTENANCE PLANS</span>
+      <h2 class="section-title">"買って終わり"にしない、<br>運用保守 3 プラン。</h2>
+      <p class="section-lead">
+        UTM は導入後の運用が成果を左右します。御社の体制に合わせて、事後対応のみから完全運用代行まで 3 段階でご用意しました。
+      </p>
+    </div>
+
+    <div class="maint-grid">
+      <div class="maint-card">
+        <span class="maint-tag">梅 / ENTRY</span>
+        <h3>エントリー保守</h3>
+        <div class="maint-price"><span class="num">¥3,000</span><small>/月（税抜）</small></div>
+        <ul class="maint-list">
+          <li><strong>対応方針</strong>事後対応のみ</li>
+          <li><strong>遠隔対応</strong>お客様からのお申し出により、エンジニアが遠隔で不具合対応</li>
+          <li><strong>レポート</strong>月 1 回 PDF をメールでお届け（添削なし）</li>
+          <li><strong>オンサイト</strong>オプション対応（別途見積）</li>
+          <li><strong>対応時間</strong>平日 9:00 〜 17:00</li>
+        </ul>
+      </div>
+
+      <div class="maint-card">
+        <span class="maint-tag">竹 / STANDARD</span>
+        <h3>スタンダード保守</h3>
+        <div class="maint-price"><span class="num">¥10,000</span><small>/月（税抜）</small></div>
+        <ul class="maint-list">
+          <li><strong>対応方針</strong>事前対応＋事後対応</li>
+          <li><strong>遠隔対応</strong>ホワイトリスト設定・ファームウェア更新・定時再起動など、業務影響を予防する事前対応を実施</li>
+          <li><strong>レポート</strong>月 1 回 PDF をメールでお届け（エンジニア添削あり）</li>
+          <li><strong>オンサイト</strong>不具合時に対応（全国）</li>
+          <li><strong>対応時間</strong>平日 9:00 〜 17:00</li>
+        </ul>
+      </div>
+
+      <div class="maint-card premium">
+        <span class="maint-tag">松 / PREMIUM</span>
+        <h3>プレミアム保守</h3>
+        <div class="maint-price"><span class="num">¥30,000</span><small>/月（税抜）</small></div>
+        <ul class="maint-list">
+          <li><strong>対応方針</strong>完全運用支援</li>
+          <li><strong>遠隔対応</strong>スタンダード＋セキュリティ設定や VPN 設定の追加・削除、ログの問い合わせ調査など、運用全般を支援</li>
+          <li><strong>レポート</strong>週 1 回 PDF をメールでお届け（エンジニア添削あり）</li>
+          <li><strong>オンサイト</strong>設定時・不具合時とも対応（全国）</li>
+          <li><strong>対応時間</strong>平日 9:00 〜 17:00</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LICENSE ============ -->
+<section class="license">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">LICENSE PACKAGE</span>
+      <h2 class="section-title">標準は NGTP ライセンス。<br>"定番" の安心パッケージ。</h2>
+      <p class="section-lead">
+        Check Point のライセンスは NGFW / NGTP / NGTX の 3 段階。当社の標準プランは NGTP（次世代脅威防御）バンドルを採用しています。
+      </p>
+    </div>
+
+    <table class="lic-table">
+      <thead>
+        <tr>
+          <th>機能</th>
+          <th>NGFW</th>
+          <th>NGTP <small style="display:block;color:#FF8FC2">（標準）</small></th>
+          <th>NGTX</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>ファイアウォール / VPN / アプリ制御 / IPS</th><td class="check">●</td><td class="check">●</td><td class="check">●</td></tr>
+        <tr><th>URL フィルタリング</th><td class="dash">—</td><td class="check">●</td><td class="check">●</td></tr>
+        <tr><th>アンチボット / アンチウイルス / アンチスパム</th><td class="dash">—</td><td class="check">●</td><td class="check">●</td></tr>
+        <tr><th>サンドボックス（未知の脅威検知）</th><td class="dash">—</td><td class="dash">—</td><td class="check">●</td></tr>
+        <tr><th>ゼロフィッシング（提供予定）</th><td class="dash">—</td><td class="dash">—</td><td class="check">●</td></tr>
+      </tbody>
+    </table>
+
+    <div class="license-note">
+      <strong>NGTX へのアップグレードもご相談ください。</strong><br>
+      高度標的型攻撃が懸念される業界（金融・士業・医療・製造の重要拠点 等）では、サンドボックス機能付きの NGTX バンドルへのアップグレードをご提案しています。月額追加費用は機種により異なりますので、別途お見積りいたします。
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOW ============ -->
+<section class="flow" id="flow">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">PROCESS</span>
+      <h2 class="section-title">ヒアリングから運用まで、<br>5 ステップで導入完了。</h2>
+      <p class="section-lead" style="color:#A8A8B5">
+        初回相談から導入完了まで、最短 2 週間。設計・施工・運用までを当社で一気通貫で対応します。
+      </p>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="flow-num">STEP 01</span>
+        <h4>ヒアリング</h4>
+        <p>現状のネットワーク構成、端末台数、業務アプリ、課題感を伺います。</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num">STEP 02</span>
+        <h4>提案・見積</h4>
+        <p>プラン選定・回線含めた構成図と、リース／現金の見積を 1 週間以内に提示します。</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num">STEP 03</span>
+        <h4>契約・調達</h4>
+        <p>リース契約締結後、メーカーへ機器発注。納期は通常 1〜2 週間程度です。</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num">STEP 04</span>
+        <h4>設置・初期構築</h4>
+        <p>現地で配線・設置・初期ポリシー設定。既存回線・既存 FW からの切替も実施します。</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num">STEP 05</span>
+        <h4>運用開始・保守</h4>
+        <p>選択された保守プランで運用を開始。月次レポートで状況をお届けします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT US ============ -->
+<section class="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">WHY NIKOTECH</span>
+      <h2 class="section-title">業歴 24 年。<br>"提案〜施工〜運用" を、自社一貫で。</h2>
+      <p class="section-lead">
+        ITインフラの現場を 24 年間支えてきた実績。営業担当と施工担当が別会社という"丸投げ構造"ではなく、提案から配線・設定・運用までを自社で一貫対応します。だから話が早く、トラブル対応も早い。
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-points">
+        <div class="about-point">
+          <div class="ap-icon">⚒</div>
+          <div>
+            <h4>自社施工・自社運用</h4>
+            <p>配線工事・機器設置・初期構築・運用保守まで、すべて自社のエンジニアが担当。窓口がひとつで完結します。</p>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="ap-icon">🌏</div>
+          <div>
+            <h4>全国オンサイト対応</h4>
+            <p>本社・支店・拠点が複数地域に分散している企業様も、当社で一括対応可能です。</p>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="ap-icon">🎓</div>
+          <div>
+            <h4>IPA 資格保有エンジニア</h4>
+            <p>ITパスポート・情報セキュリティマネジメント等、IPA 国家資格保有者がご対応。ネットワーク・セキュリティの基礎が確かです。</p>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="ap-icon">💡</div>
+          <div>
+            <h4>AI × IT インフラの提案力</h4>
+            <p>従来のネットワーク機器の枠を超え、AI ツールとの連携や運用自動化のご提案も得意としています。</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <span class="ribbon">SINCE 2001 — 24 YEARS</span>
+        <div class="big-num">24<small>YEARS OF EXPERTISE</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">よくあるご質問</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">既存のルーターや UTM からの乗り換えは可能ですか？</span><span class="faq-toggle"></span></div>
+        <div class="faq-a">はい、可能です。事前に現環境の構成・設定を確認させていただき、ダウンタイムを最小化する切替計画をご提示します。営業時間外・休日の作業も対応可能です。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">リースではなく現金（資産計上）で購入することもできますか？</span><span class="faq-toggle"></span></div>
+        <div class="faq-a">はい、現金購入にも対応しております。会計処理や減価償却の観点も含めて、お客様にとって有利な方法をご相談のうえご提案します。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">プランは導入後に変更（アップグレード）できますか？</span><span class="faq-toggle"></span></div>
+        <div class="faq-a">保守プランは月単位でのプラン変更が可能です。機器本体（梅→竹→松）の入れ替えは、リース満了時期にあわせて再リース／買い替えの形でご相談ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">VPN で在宅勤務の端末を社内に接続したい。何台まで対応できますか？</span><span class="faq-toggle"></span></div>
+        <div class="faq-a">梅プラン（2530）は標準 100 ユーザー、竹プラン（2560）は 200 ユーザー、松プラン（2580）は 1,000 ユーザーまで対応します。二要素認証にも対応しております。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">オンライン資格確認（医療機関向け）の IPv6 IPoE 環境にも対応できますか？</span><span class="faq-toggle"></span></div>
+        <div class="faq-a">対応可能です。MAP-E、DS-Lite、IPIP に対応しており、IPv6 IPoE 環境においても UTM 1 台でセキュリティ検査を行えます。OCN バーチャルコネクト、v6 プラス、transix 等の主要 VNE をサポートします。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">月次レポートはどのような内容ですか？</span><span class="faq-toggle"></span></div>
+        <div class="faq-a">脅威の検知状況、帯域消費の上位アプリ・サイト、感染端末の有無、リスクの高いアプリ利用ユーザー等を可視化した日本語 PDF レポートです。経営層への報告にもそのままお使いいただけます。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-end" id="cta">
+  <div class="container">
+    <h2>まずは無料相談から、<br>御社に最適な 1 台をご提案します。</h2>
+    <p>
+      ヒアリング・構成提案・見積まで、すべて無料。<br>
+      「現状のネットワークがよく分からない」という段階でもお気軽にご相談ください。
+    </p>
+    <div class="cta-buttons">
+      <a href="tel:00-0000-0000" class="btn btn-primary">📞 電話で相談する</a>
+      <a href="mailto:info@nikotech.example.com" class="btn btn-ghost">✉ メールで相談する</a>
+    </div>
+    <div class="cta-meta">
+      <strong class="num">受付：平日 9:00 - 17:00</strong>　全国オンサイト対応
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="container">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand">株式会社ニコニコテクノサービス</div>
+        <p>AI / IT インフラ構築 ・ ネットワーク設計 ・ セキュリティ運用<br>業歴 24 年。提案から施工・運用までを自社一貫で。</p>
+      </div>
+      <div>
+        <h5>サービス</h5>
+        <a href="#plans">UTM 3 プラン</a>
+        <a href="#maint">運用保守</a>
+        <a href="#flow">導入の流れ</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h5>お問い合わせ</h5>
+        <a href="#cta">無料相談</a>
+        <a href="#">会社概要</a>
+        <a href="#">プライバシーポリシー</a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <div>© 2026 株式会社ニコニコテクノサービス All rights reserved.</div>
+      <div>Check Point および Quantum Spark は Check Point Software Technologies Ltd. の登録商標です。</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.addEventListener('click',()=>item.classList.toggle('open'));
+});
+
+// Fade-in on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+},{threshold:0.1});
+document.querySelectorAll('section').forEach(s=>{
+  s.classList.add('fade-in');
+  io.observe(s);
+});
+</script>
+
 </body>
 </html>
